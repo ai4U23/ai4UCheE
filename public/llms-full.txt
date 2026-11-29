@@ -3,7 +3,7 @@
 Canonical URL: https://chemeng.ai4u.now/
 Workbench URL: https://chemeng.ai4u.now/app
 Markdown Twin: https://chemeng.ai4u.now/index.md
-Last Updated: 2026-11-01
+Last Updated: 2026-11-29
 
 ## 1. Mission & Engineering Rigor Invariants
 `ai4UCheE` (ChemEng's Intelligent Workbench) is the Chemical Engineering AI vertical within the `ai4u` ecosystem (`ai4U23`), built for both students (`🎓 Learn Mode`) and EPC/plant engineers (`🏭 Plant Mode`). Every calculation enforces three non-negotiable physical guardrails:

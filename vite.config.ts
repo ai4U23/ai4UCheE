@@ -33,10 +33,15 @@ function discoveryHeadersPlugin(): Plugin {
           if (String(req.headers.accept ?? '').includes('text/markdown')) {
             res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
             res.setHeader('X-Robots-Tag', 'noindex');
-            res.end(fs.readFileSync(path.join(publicDir, 'index.md'), 'utf8'));
+            res.end(fs.readFileSync(path.join(publicDir, 'app.md'), 'utf8'));
             return;
           }
           req.url = '/index.html';
+        } else if (urlPath === '/app.md') {
+          res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+          res.setHeader('X-Robots-Tag', 'noindex');
+          res.end(fs.readFileSync(path.join(publicDir, 'app.md'), 'utf8'));
+          return;
         } else if (urlPath === '/index.md' || urlPath === '/index.html.md') {
           res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
           res.setHeader('X-Robots-Tag', 'noindex');
@@ -73,7 +78,13 @@ function brandCanonicalHostPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [discoveryHeadersPlugin(), brandCanonicalHostPlugin(), react()],
-  server: { port: 5173, strictPort: false, proxy: { '/api': 'http://127.0.0.1:3000' } },
+  server: {
+    port: 5173,
+    strictPort: false,
+    proxy: { '/api': 'http://127.0.0.1:3000' },
+    // Monorepo installs katex under ../node_modules; allow Vite to serve its fonts.
+    fs: { allow: [path.resolve(__dirname, '..')] },
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

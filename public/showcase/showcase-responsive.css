@@ -1,0 +1,16 @@
+    @media (max-width: 1024px) {
+      .grid-2, .grid-3, .grid-6, .showcase-footer ol { grid-template-columns: 1fr; }
+      .showcase-section { min-height: auto; padding: 1.75rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+#hero,
+#video-guide,
+#six-books-labs,
+#problem-solving,
+#whitebox-copilot,
+#calc-sheet-cta {
+  scroll-margin-top: 11rem;
+}

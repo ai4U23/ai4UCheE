@@ -24,9 +24,9 @@ Must exit `0` with **0 errors and 0 warnings**:
 - `public/robots.txt` served as `text/plain` with `Sitemap: https://chemeng.ai4u.now/sitemap.xml` and explicit AI crawler policy.
 - `public/sitemap.xml` served as valid XML with canonical URLs and truthful `<lastmod>`.
 - `public/llms.txt` and `public/llms-full.txt` served with `X-Robots-Tag: noindex`.
-- `public/index.md` and `public/index.html.md` served as `text/markdown; charset=utf-8` with `X-Robots-Tag: noindex`, plus content negotiation (`Accept: text/markdown` + `Vary: Accept`) on `/`.
-- `index.html` includes `<meta name="description">`, `<link rel="canonical">`, `<link rel="alternate" type="text/markdown">`, complete Open Graph (`1200×630` `og-card.png`) + `twitter:card="summary_large_image"`, JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`), and a `> 200` character semantic fallback inside `<div id="root">` for non-JS crawlers.
-- `<PageAxShareMenu />` (`🔗 Share / AI`) provides keyboard-accessible `Copy Page (Markdown)`, `View as Markdown`, `Copy Canonical URL`, and `Open in ChatGPT / Claude / Perplexity`.
+- `public/index.md`, `public/index.html.md`, and `public/app.md` served as `text/markdown; charset=utf-8` with `X-Robots-Tag: noindex`, plus content negotiation (`Accept: text/markdown` + `Vary: Accept`) on `/` and `/app`.
+- `index.html` includes `<meta name="description">`, `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="…/app.md">`, complete Open Graph (`1200×630` `og-card.png`) + `twitter:card="summary_large_image"`, JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`), and a `> 200` character semantic fallback inside `<div id="root">` for non-JS crawlers. Public inventory wording is consistently **55+ Charts** (not a conflicting “28 SVG” count).
+- `<PageAxShareMenu />` on `/app` and the homepage Share / AI control provide keyboard-accessible `Copy Page (Markdown)`, `View as Markdown`, `Copy Canonical URL`, and `Open in ChatGPT / Claude / Perplexity`.
 
 ## 3. 10-Area UX/AX Rubric Floor (All Areas ≥ 2 / 3)
 1. **First impression:** Above the fold states what `ai4UCheE` is (`6-Book ChE Solver · 55+ Charts · 24 Plant Problems`), for whom (`🎓 Learn` / `🏭 Plant`), and how to start.

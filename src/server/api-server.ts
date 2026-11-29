@@ -108,11 +108,16 @@ export function createApiServer(dbPath?: string): Express {
     res.setHeader('Vary', 'Accept');
     if (String(req.headers.accept ?? '').includes('text/markdown')) {
       res.setHeader('X-Robots-Tag', 'noindex');
-      res.type('text/markdown; charset=utf-8').sendFile(path.join(DIST_DIR, 'index.md'));
+      res.type('text/markdown; charset=utf-8').sendFile(path.join(DIST_DIR, 'app.md'));
       return;
     }
     const rawHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
     res.type('text/html; charset=utf-8').send(transformHtmlForRequest(rawHtml, req.originalUrl || req.url, String(req.headers['accept-language'] ?? '')));
+  });
+
+  app.get('/app.md', (_req: Request, res: Response): void => {
+    res.setHeader('X-Robots-Tag', 'noindex');
+    res.type('text/markdown; charset=utf-8').sendFile(path.join(DIST_DIR, 'app.md'));
   });
 
   app.use(

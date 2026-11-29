@@ -14,6 +14,9 @@ function originCanonical(): string {
 }
 
 function markdownTwinUrl(): string {
+  if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/app') || window.location.pathname.startsWith('/workbench'))) {
+    return `${originCanonical()}/app.md`;
+  }
   return `${originCanonical()}/index.md`;
 }
 
@@ -56,7 +59,8 @@ export const PageAxShareMenu: React.FC = () => {
     const fallbackMd = buildPublicMarkdownSnapshot();
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
-        const textPromise = fetch('/index.md')
+        const twinPath = markdownTwinUrl().replace(originCanonical(), '') || '/index.md';
+        const textPromise = fetch(twinPath)
           .then((r) => (r.ok ? r.text() : fallbackMd))
           .catch(() => fallbackMd)
           .then((md) => new Blob([`${fallbackMd}\n\n---\n\n${md}`], { type: 'text/plain' }));
@@ -125,7 +129,7 @@ export const PageAxShareMenu: React.FC = () => {
           </button>
           <a
             role="menuitem"
-            href="/index.md"
+            href={markdownTwinUrl().replace(originCanonical(), '') || '/index.md'}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="ax-view-markdown-link"

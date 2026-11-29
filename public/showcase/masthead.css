@@ -1,0 +1,68 @@
+    /* Top Sticky Masthead */
+    .showcase-masthead {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy-deep);
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(232, 197, 71, 0.35);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      box-shadow: 0 8px 24px rgba(7, 26, 51, 0.28);
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-logo {
+      height: 30px; width: auto;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--maize); color: var(--navy-deep);
+      font-family: var(--font-mono); font-weight: 600; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand-cluster h1 {
+      font-family: var(--font-display);
+      font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; margin: 0; color: var(--ivory);
+    }
+    .brand-cluster small {
+      display: block; font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--maize-soft); font-family: var(--font-sans);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .nav-links a, .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.6875rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--ivory); background: var(--navy);
+      border: 1px solid rgba(232, 197, 71, 0.35);
+      border-radius: 8px; padding: 0.45rem 0.75rem;
+      text-decoration: none; cursor: pointer;
+      min-height: 44px; min-width: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+      transition: background 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover, .ctrl-btn:hover, .ctrl-btn.active {
+      background: var(--maize); color: var(--navy-deep); border-color: var(--maize);
+    }
+    .ctrl-btn:focus-visible, .nav-links a:focus-visible, .cta-btn:focus-visible {
+      outline: 2px solid var(--maize); outline-offset: 2px;
+    }
+    .ak-diagram-btn, .ak-diagram-search-input {
+      min-height: 44px !important;
+      min-width: 44px !important;
+    }
+    .showcase-footer a, .stage-pill a, details[data-testid="showcase-video-transcript"] > summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.25rem;
+      color: var(--maize-soft);
+    }
+    .stage-pill a {
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }

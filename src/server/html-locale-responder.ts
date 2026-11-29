@@ -33,9 +33,9 @@ const VI_HOMEPAGE_TITLE =
 const VI_HOMEPAGE_DESC =
   'Thực hành Kỹ thuật Hóa học đại học (Nhiệt động học Năm 2, Cơ học Lưu chất, Quá trình Tách, Kỹ thuật Phản ứng và Thiết kế Quá trình) bằng cách kết nối sự cố nhà máy tổng hợp sát thực tế với phương trình giáo trình và giản đồ tương tác.';
 const VI_APP_TITLE =
-  `Bàn làm việc Kỹ thuật Hóa học Tương tác (/app) — ${BRAND_APP_NAME} (Chương trình Năm 2–4 & 28 Bộ giải SVG)`;
+  `Bàn làm việc Kỹ thuật Hóa học Tương tác (/app) — ${BRAND_APP_NAME} (Chương trình Năm 2–4 & 55+ Đồ thị)`;
 const VI_APP_DESC =
-  'Phòng thí nghiệm Kỹ thuật Hóa học tương tác trực tiếp (/app) khởi đầu tại Nhiệt động học Năm 2 (DIPPR 101/105) ở Chế độ Học tập, với 6 giáo trình chuẩn, 28 giản đồ SVG hai chiều, 24 tình huống sự cố tổng hợp và xuất phiếu tính sơ bộ 14 trường.';
+  'Phòng thí nghiệm Kỹ thuật Hóa học tương tác trực tiếp (/app) khởi đầu tại Nhiệt động học Năm 2 (DIPPR 101/105) ở Chế độ Học tập, với 6 giáo trình chuẩn, 55+ đồ thị SVG tương tác, 24 tình huống sự cố tổng hợp và xuất phiếu tính sơ bộ 14 trường.';
 
 export function transformHtmlForRequest(
   rawHtml: string,

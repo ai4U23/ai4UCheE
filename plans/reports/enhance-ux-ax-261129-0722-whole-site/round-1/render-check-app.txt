@@ -1,0 +1,49 @@
+render-check: http://127.0.0.1:5173/app
+
+[320x812] page height 2462px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-1/app/320x812.png
+  outline:
+    div#root "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 320x2462
+      div.app-shell "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 320x2462
+        header.shell-header "ai4UCheE Thermodynamics & Phase · 5 Lab @ x0 y0 320x145
+          div.brand-identity "ai4UCheE Thermodynamics & Phase · 5 Labs @ x8 y4 304x40
+          div.mission-bar "Start from a Real-Life Plant Problem (Fo" @ x8 y48 304x42
+          div.wb-actions-row "EN VI Learn Plant More ▾ Share / AI ▾" @ x8 y94 304x46
+        main.shell-workspace.wb-split "Thermodynamics, Phase Equilib @ x16 y153 288x2285
+          div "Thermodynamics, Phase Equilibria & DIPPR" @ x16 y153 288x1829
+          aside.chat-drawer "AI Co-Pilot Deterministic Math + Socrati" @ x16 y1994 288x444
+  no findings
+
+[375x812] page height 2239px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-1/app/375x812.png
+  outline:
+    div#root "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 375x2239
+      div.app-shell "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 375x2239
+        header.shell-header "ai4UCheE Thermodynamics & Phase · 5 Lab @ x0 y0 375x145
+          div.brand-identity "ai4UCheE Thermodynamics & Phase · 5 Labs @ x8 y4 359x40
+          div.mission-bar "Start from a Real-Life Plant Problem (Fo" @ x8 y48 359x42
+          div.wb-actions-row "EN VI Learn Plant More ▾ Share / AI ▾" @ x8 y94 359x46
+        main.shell-workspace.wb-split "Thermodynamics, Phase Equilib @ x16 y153 343x2062
+          div "Thermodynamics, Phase Equilibria & DIPPR" @ x16 y153 343x1649
+          aside.chat-drawer "AI Co-Pilot Deterministic Math + Socrati" @ x16 y1814 343x401
+  no findings
+
+[768x1024] page height 1530px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-1/app/768x1024.png
+  outline:
+    div#root "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 768x1530
+      div.app-shell "ai4UCheE Thermodynamics & Phase · 5 Labs" @ x0 y0 768x1530
+        header.shell-header "ai4UCheE Thermodynamics & Phase · 5 Lab @ x0 y0 768x95
+        main.shell-workspace.wb-split "Thermodynamics, Phase Equilib @ x16 y103 736x1403
+          div "Thermodynamics, Phase Equilibria & DIPPR" @ x16 y103 736x1094
+          aside.chat-drawer "AI Co-Pilot Deterministic Math + Socrati" @ x16 y1209 736x297
+  no findings
+
+[1440x900] page height 915px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-1/app/1440x900.png
+  outline:
+    div#root "ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS " @ x0 y0 1440x915
+      div.app-shell "ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS " @ x0 y0 1440x915
+        header.shell-header "ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS @ x0 y0 1440x59
+        main.shell-workspace.wb-split "Thermodynamics, Phase Equilib @ x16 y67 1408x824
+          div "Thermodynamics, Phase Equilibria & DIPPR" @ x16 y67 1028x738
+          aside.chat-drawer "AI Co-Pilot Deterministic Math + Socrati" @ x1056 y67 368x824
+  no findings
+
+Summary: 0 errors, 0 warnings. Fix errors first, re-run, then review the screenshots.

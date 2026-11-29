@@ -1,0 +1,4 @@
+Discovery surfaces for http://127.0.0.1:5173: 2 URL(s) in sitemap, 2 page(s) checked
+
+INFO (1)
+- [ai-crawlers] http://127.0.0.1:5173/robots.txt: no training or user-fetch AI token is blocked site-wide

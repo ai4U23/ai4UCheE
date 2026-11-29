@@ -1,0 +1,417 @@
+[
+  {
+    "viewport": "320x812",
+    "screenshot": "/Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/app/320x812.png",
+    "outline": [
+      "div#root \"ai4UCheE Thermodynamics & Phase · 5 Labs\" @ x0 y0 320x2626",
+      "  div.app-shell \"ai4UCheE Thermodynamics & Phase · 5 Labs\" @ x0 y0 320x2626",
+      "    header.shell-header \"ai4UCheE Thermodynamics & Phase · 5 Lab @ x0 y0 320x309",
+      "      div.brand-identity \"ai4UCheE Thermodynamics & Phase · 5 Labs @ x12 y8 296x76",
+      "      div.mission-bar \"Start from a Real-Life Plant Problem (Fo\" @ x12 y92 296x102",
+      "      div.wb-actions-row \"EN VI Learn Plant Charts Calc Sheet Guid @ x12 y202 296x98",
+      "    main.shell-workspace.wb-split \"Thermodynamics, Phase Equilib @ x16 y317 288x2285",
+      "      div \"Thermodynamics, Phase Equilibria & DIPPR\" @ x16 y317 288x1829",
+      "      aside.chat-drawer \"AI Co-Pilot Deterministic Math + Socrati\" @ x16 y2158 288x444"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2)"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"1 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"2 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"3 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord \"C 4 ​\"",
+        "message": "runs into the next element span.mord \"T C 5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"4 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "small-touch-target",
+        "target": "",
+        "message": "2 controls smaller than 44px; e.g. g; g"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Main 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Math 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Size3 400"
+      }
+    ],
+    "height": 2626
+  },
+  {
+    "viewport": "375x812",
+    "screenshot": "/Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/app/375x812.png",
+    "outline": [
+      "div#root \"ai4UCheE Thermodynamics & Phase · 5 Labs\" @ x0 y0 375x2323",
+      "  div.app-shell \"ai4UCheE Thermodynamics & Phase · 5 Labs\" @ x0 y0 375x2323",
+      "    header.shell-header \"ai4UCheE Thermodynamics & Phase · 5 Lab @ x0 y0 375x229",
+      "      div.brand-identity \"ai4UCheE Thermodynamics & Phase · 5 Labs @ x12 y8 351x44",
+      "      div.mission-bar \"Start from a Real-Life Plant Problem (Fo\" @ x12 y60 351x54",
+      "      div.wb-actions-row \"EN VI Learn Plant Charts Calc Sheet Guid @ x12 y122 351x98",
+      "    main.shell-workspace.wb-split \"Thermodynamics, Phase Equilib @ x16 y237 343x2062",
+      "      div \"Thermodynamics, Phase Equilibria & DIPPR\" @ x16 y237 343x1649",
+      "      aside.chat-drawer \"AI Co-Pilot Deterministic Math + Socrati\" @ x16 y1898 343x401"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2)"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"1 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"2 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"3 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord \"C 4 ​\"",
+        "message": "runs into the next element span.mord \"T C 5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"4 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "small-touch-target",
+        "target": "",
+        "message": "2 controls smaller than 44px; e.g. g; g"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Main 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Math 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Size3 400"
+      }
+    ],
+    "height": 2323
+  },
+  {
+    "viewport": "768x1024",
+    "screenshot": "/Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/app/768x1024.png",
+    "outline": [
+      "div#root \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS \" @ x0 y0 768x1567",
+      "  div.app-shell \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS \" @ x0 y0 768x1567",
+      "    header.shell-header \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS @ x0 y0 768x142",
+      "    main.shell-workspace.wb-split \"Thermodynamics, Phase Equilib @ x16 y150 736x1394",
+      "      div \"Thermodynamics, Phase Equilibria & DIPPR\" @ x16 y150 736x1085",
+      "      aside.chat-drawer \"AI Co-Pilot Deterministic Math + Socrati\" @ x16 y1247 736x297"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2)"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"1 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"2 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"3 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord \"C 4 ​\"",
+        "message": "runs into the next element span.mord \"T C 5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"4 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Main 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Math 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Size3 400"
+      }
+    ],
+    "height": 1567
+  },
+  {
+    "viewport": "1440x900",
+    "screenshot": "/Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/app/1440x900.png",
+    "outline": [
+      "div#root \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS \" @ x0 y0 1440x998",
+      "  div.app-shell \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS \" @ x0 y0 1440x998",
+      "    header.shell-header \"ai4UCheE 6-BOOK CHE SOLVER · 55+ CHARTS @ x0 y0 1440x142",
+      "      div.mission-bar \"Start from a Real-Life Plant Problem (Fo\" @ x16 y51 1408x42",
+      "    main.shell-workspace.wb-split \"Thermodynamics, Phase Equilib @ x16 y150 1408x824",
+      "      div \"Thermodynamics, Phase Equilibria & DIPPR\" @ x16 y150 1028x729",
+      "      aside.chat-drawer \"AI Co-Pilot Deterministic Math + Socrati\" @ x1056 y150 368x824"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2)"
+      },
+      {
+        "severity": "error",
+        "type": "runtime-error",
+        "target": "",
+        "message": "Failed to load resource: the server responded with a status of 403 (Forbidden) (http://127.0.0.1:5173/@fs/Users/nad/ai4u/ai4UCheE/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2)"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"1 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"2 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"3 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord \"C 4 ​\"",
+        "message": "runs into the next element span.mord \"T C 5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"4 ​\" with a 1.2px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "touching-text",
+        "target": "span.mord.mathnormal \"C\"",
+        "message": "runs into the next element span.msupsub \"5 ​\" with a 0.8px gap"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Main 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Math 400"
+      },
+      {
+        "severity": "warn",
+        "type": "font-failed",
+        "target": "",
+        "message": "font failed to load: KaTeX_Size3 400"
+      }
+    ],
+    "height": 998
+  }
+]

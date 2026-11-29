@@ -137,6 +137,14 @@ export const DipprPhaseEnvelopeSvg: React.FC<DipprPhaseEnvelopeSvgProps> = ({
         <line x1={ML} y1={opY} x2={opX} y2={opY} stroke="var(--accent-primary)" strokeWidth="1.4" strokeDasharray="3 3" />
         <circle cx={opX} cy={env.yHvap(hVapKj)} r="4.5" fill="var(--status-warn)" stroke="var(--ink-primary)" strokeWidth="1.2" />
         <circle
+          cx={opX} cy={opY} r="22" fill="transparent"
+          style={{ cursor: 'grab' }}
+          onPointerDown={(e) => {
+            draggingRef.current = true;
+            safeSetPointerCapture(e.currentTarget.ownerSVGElement ?? e.currentTarget, e.pointerId);
+          }}
+        />
+        <circle
           cx={opX} cy={opY} r="7" fill="var(--maize)" stroke="var(--navy-deep)" strokeWidth="1.8"
           style={{ cursor: 'grab' }} data-testid="wb2-operating-handle"
           onPointerDown={(e) => {

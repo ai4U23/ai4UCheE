@@ -1,0 +1,34 @@
+.hero-fold-cta { display: none; }
+.hero-disclose > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.65rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-grid);
+  background: var(--bg-card);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.hero-disclose > summary:focus-visible {
+  outline: 2px solid var(--maize);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .hero-fold-cta { display: flex; }
+  details.hero-disclose .cta-row { display: none; }
+}
+
+@media (min-width: 768px) {
+  details.hero-disclose-path,
+  details.hero-disclose-path > .disclose-body { display: contents !important; }
+  details.hero-disclose-path > summary,
+  details.hero-disclose-zones > summary { display: none !important; }
+  details.hero-disclose-zones { height: 100%; }
+  details.hero-disclose-zones > .disclose-body { display: flex !important; flex-direction: column; height: 100%; }
+  details.hero-disclose-zones .card { flex: 1; }
+}

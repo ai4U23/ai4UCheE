@@ -1,0 +1,71 @@
+    :root, [data-theme="light"] {
+      --navy-deep: #071a33;
+      --navy: #0f1b3d;
+      --navy-mid: #1e2f5c;
+      --maize: #e8c547;
+      --maize-soft: #f7dca6;
+      --ivory: #fbf6ec;
+      --paper: #f5f0e0;
+      --bg-canvas: #fbf6ec;
+      --bg-panel: #f5f0e0;
+      --bg-card: #ffffff;
+      --ink-primary: #071a33;
+      --ink-muted: #3b455d;
+      --border-grid: #dfd6c0;
+      --status-pass: #146c32;
+      --status-warn: #92400e;
+      --status-danger: #991b1b;
+      --shadow-lift: 0 1px 2px rgba(7,26,51,0.06), 0 4px 12px rgba(7,26,51,0.06);
+      --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+      --font-sans: 'Karla', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg-canvas: #071a33;
+      --bg-panel: #0f1b3d;
+      --bg-card: #15254d;
+      --ink-primary: #fbf6ec;
+      --ink-muted: #cbd5e1;
+      --border-grid: rgba(232, 197, 71, 0.32);
+      --status-pass: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --shadow-lift: 0 1px 2px rgba(0,0,0,0.24), 0 6px 16px rgba(0,0,0,0.32);
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-theme="system"] {
+        --bg-canvas: #071a33;
+        --bg-panel: #0f1b3d;
+        --bg-card: #15254d;
+        --ink-primary: #fbf6ec;
+        --ink-muted: #cbd5e1;
+        --border-grid: rgba(232, 197, 71, 0.32);
+        --status-pass: #4ade80;
+        --status-warn: #fbbf24;
+        --status-danger: #f87171;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; scroll-padding-top: 11rem; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      font-feature-settings: "lnum", "tnum";
+    }
+    code, pre {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }

@@ -1,0 +1,139 @@
+render-check: http://127.0.0.1:5173/
+
+[320x812] page height 15324px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/home/320x812.png
+  outline:
+    header.showcase-masthead "ai4UCheE — ChemEng's Intelligent W @ x0 y0 320x465
+      div.brand-cluster "ai4UCheE — ChemEng's Intelligent Workben" @ x20 y9 280x90
+        div "ai4UCheE — ChemEng's Intelligent Workben" @ x60 y9 240x90
+          h1 "ai4UCheE — ChemEng's Intelligent Workben" @ x60 y9 240x45
+          small "6 CANONICAL TEXTBOOKS · 55+ INTERACTIVE " @ x60 y54 240x45
+      nav.nav-links "01 · STUDIO 02 · VIDEO GUIDE 03 · 5 LABS" @ x20 y109 280x242
+      div.nav-links "EN VI THEME: LIGHT LAUNCH WORKBENCH" @ x20 y362 280x94
+    main "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x0 y465 320x14233
+      section#hero.showcase-section "UNDERGRADUATE CHEMICAL ENGINE @ x0 y465 320x2439
+        div.section-inner "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x16 y493 288x2382
+          span.eyebrow-pill "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x16 y494 288x60
+          h2.section-title "Understand the Core Subjects Behind Real" @ x16 y564 288x112
+          p.section-lead "ai4UCheE helps chemical engineering stud" @ x16 y685 288x208
+          div.stage-pill "5-Step Learning Path: 1. Observe Plant S" @ x16 y913 288x472
+          div.grid-2 "3-Zone Studio Architecture 1 Top Studio " @ x16 y1401 288x1474
+      section#video-guide.showcase-section "15-SECOND QUICK OVERVI @ x0 y2904 320x1248
+        div.section-inner "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x16 y2932 288x1191
+          span.eyebrow-pill "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x16 y2933 288x60
+          h2.section-title "15-Second Quick Overview: 5 Guided Workf" @ x16 y3003 288x112
+          p.section-lead "A 15-second visual preview of the 5 stud" @ x16 y3124 288x130
+          div.grid-2 "▶ Chapter 01 · 3-Zone AI-Native Studio (" @ x16 y3274 288x849
+      section#six-books-labs.showcase-section "5 SUBJECT WORKBENCH @ x0 y4152 320x3979
+        div.section-inner "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x16 y4180 288x3922
+          span.eyebrow-pill "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x16 y4181 288x43
+          h2.section-title "Every Core Chemical Engineering Subject " @ x16 y4235 288x150
+          div.stage-pill "Suggested Undergraduate Course Order (Ye" @ x16 y4393 288x848
+          div.grid-3 "Subject 1 · WB2 · Year 2 Foundation Ther" @ x16 y5257 288x2845
+      section#problem-solving.showcase-section "24 REALISTIC COMPO @ x0 y8131 320x1824
+        div.section-inner "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x16 y8159 288x1767
+          span.eyebrow-pill "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x16 y8160 288x60
+  no findings
+
+[375x812] page height 13405px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/home/375x812.png
+  outline:
+    header.showcase-masthead "ai4UCheE — ChemEng's Intelligent W @ x0 y0 375x401
+      div.brand-cluster "ai4UCheE — ChemEng's Intelligent Workben" @ x20 y9 335x75
+        div "ai4UCheE — ChemEng's Intelligent Workben" @ x60 y9 295x75
+          h1 "ai4UCheE — ChemEng's Intelligent Workben" @ x60 y9 295x45
+      nav.nav-links "01 · STUDIO 02 · VIDEO GUIDE 03 · 5 LABS" @ x20 y94 335x193
+      div.nav-links "EN VI THEME: LIGHT LAUNCH WORKBENCH" @ x20 y297 335x94
+    main "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x0 y401 375x12437
+      section#hero.showcase-section "UNDERGRADUATE CHEMICAL ENGINE @ x0 y401 375x2271
+        div.section-inner "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x16 y429 343x2214
+          span.eyebrow-pill "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x16 y430 343x43
+          h2.section-title "Understand the Core Subjects Behind Real" @ x16 y483 343x112
+          p.section-lead "ai4UCheE helps chemical engineering stud" @ x16 y604 343x156
+          div.stage-pill "5-Step Learning Path: 1. Observe Plant S" @ x16 y780 343x454
+          div.grid-2 "3-Zone Studio Architecture 1 Top Studio " @ x16 y1251 343x1392
+      section#video-guide.showcase-section "15-SECOND QUICK OVERVI @ x0 y2671 375x1143
+        div.section-inner "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x16 y2699 343x1086
+          span.eyebrow-pill "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x16 y2700 343x43
+          h2.section-title "15-Second Quick Overview: 5 Guided Workf" @ x16 y2754 343x112
+          p.section-lead "A 15-second visual preview of the 5 stud" @ x16 y2875 343x104
+          div.grid-2 "▶ Chapter 01 · 3-Zone AI-Native Studio (" @ x16 y2999 343x786
+      section#six-books-labs.showcase-section "5 SUBJECT WORKBENCH @ x0 y3814 375x3376
+        div.section-inner "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x16 y3842 343x3319
+          span.eyebrow-pill "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x16 y3843 343x43
+          h2.section-title "Every Core Chemical Engineering Subject " @ x16 y3897 343x150
+          div.stage-pill "Suggested Undergraduate Course Order (Ye" @ x16 y4055 343x717
+          div.grid-3 "Subject 1 · WB2 · Year 2 Foundation Ther" @ x16 y4788 343x2373
+      section#problem-solving.showcase-section "24 REALISTIC COMPO @ x0 y7190 375x1618
+        div.section-inner "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x16 y7218 343x1561
+          span.eyebrow-pill "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x16 y7219 343x43
+          h2.section-title "Start from a Realistic Plant Upset — Not" @ x16 y7273 343x150
+  no findings
+
+[768x1024] page height 8702px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/home/768x1024.png
+  outline:
+    header.showcase-masthead "ai4UCheE — ChemEng's Intelligent W @ x0 y0 768x214
+      nav.nav-links "01 · STUDIO 02 · VIDEO GUIDE 03 · 5 LABS" @ x20 y57 728x94
+    main "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x0 y214 768x8098
+      section#hero.showcase-section "UNDERGRADUATE CHEMICAL ENGINE @ x0 y214 768x1627
+        div.section-inner "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x16 y242 736x1570
+          h2.section-title "Understand the Core Subjects Behind Real" @ x16 y280 736x75
+          p.section-lead "ai4UCheE helps chemical engineering stud" @ x16 y364 617x104
+          div.stage-pill "5-Step Learning Path: 1. Observe Plant S" @ x16 y488 736x245
+          div.grid-2 "3-Zone Studio Architecture 1 Top Studio " @ x16 y749 736x1064
+      section#video-guide.showcase-section "15-SECOND QUICK OVERVI @ x0 y1842 768x1115
+        div.section-inner "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x16 y1870 736x1058
+          h2.section-title "15-Second Quick Overview: 5 Guided Workf" @ x16 y1908 736x75
+          p.section-lead "A 15-second visual preview of the 5 stud" @ x16 y1991 617x78
+          div.grid-2 "▶ Chapter 01 · 3-Zone AI-Native Studio (" @ x16 y2089 736x839
+      section#six-books-labs.showcase-section "5 SUBJECT WORKBENCH @ x0 y2957 768x1937
+        div.section-inner "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x16 y2985 736x1880
+          h2.section-title "Every Core Chemical Engineering Subject " @ x16 y3023 736x75
+          div.stage-pill "Suggested Undergraduate Course Order (Ye" @ x16 y3107 736x350
+          div.grid-3 "Subject 1 · WB2 · Year 2 Foundation Ther" @ x16 y3472 736x1393
+      section#problem-solving.showcase-section "24 REALISTIC COMPO @ x0 y4894 768x870
+        div.section-inner "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x16 y4922 736x813
+          h2.section-title "Start from a Realistic Plant Upset — Not" @ x16 y4960 736x75
+          div.grid-2 "4 Engineering Progression Tiers (24 Educ" @ x16 y5043 736x691
+      section#whitebox-copilot.showcase-section "WHITE-BOX PROOFS  @ x0 y5763 768x1271
+        div.section-inner "WHITE-BOX PROOFS · ERROR-SIGNATURE DETEC" @ x16 y5791 736x1214
+          h2.section-title "3-Stage White-Box Proofs & Validated Age" @ x16 y5829 736x75
+          div.grid-3 "Stage 1 · Symbolic Equation Exact First-" @ x16 y5913 736x626
+          div.diagram-shell "📊 ai4UCheE — 3-Zone AI-Native Chemical " @ x16 y6555 736x451
+      section#calc-sheet-cta.showcase-section "PRELIMINARY EPC-STY @ x0 y7035 768x1277
+        div.section-inner "PRELIMINARY EPC-STYLE CALCULATION SHEETS" @ x16 y7063 736x1220
+  no findings
+
+[1440x900] page height 5920px, screenshot /Users/nad/ai4u/ai4UCheE/ai4UCheE/plans/reports/enhance-ux-ax-261129-0722-whole-site/round-0/home/1440x900.png
+  outline:
+    header.showcase-masthead "ai4UCheE — ChemEng's Intelligent W @ x0 y0 1440x110
+    main "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x0 y110 1440x5560
+      section#hero.showcase-section "UNDERGRADUATE CHEMICAL ENGINE @ x0 y110 1440x876
+        div.section-inner "UNDERGRADUATE CHEMICAL ENGINEERING STUDI" @ x60 y146 1320x804
+          h2.section-title "Understand the Core Subjects Behind Real" @ x60 y184 1320x57
+          p.section-lead "ai4UCheE helps chemical engineering stud" @ x60 y249 694x117
+          div.stage-pill "5-Step Learning Path: 1. Observe Plant S" @ x60 y386 1320x144
+          div.grid-2 "3-Zone Studio Architecture 1 Top Studio " @ x60 y546 1320x403
+      section#video-guide.showcase-section "15-SECOND QUICK OVERVI @ x0 y986 1440x828
+        div.section-inner "15-SECOND QUICK OVERVIEW · 1920×1080 · 3" @ x60 y1065 1320x670
+          h2.section-title "15-Second Quick Overview: 5 Guided Workf" @ x60 y1103 1320x57
+          p.section-lead "A 15-second visual preview of the 5 stud" @ x60 y1168 694x88
+          div.grid-2 "▶ Chapter 01 · 3-Zone AI-Native Studio (" @ x60 y1276 1320x458
+      section#six-books-labs.showcase-section "5 SUBJECT WORKBENCH @ x0 y1814 1440x1133
+        div.section-inner "5 SUBJECT WORKBENCHES + CROSS-SUBJECT CH" @ x60 y1849 1320x1061
+          h2.section-title "Every Core Chemical Engineering Subject " @ x60 y1887 1320x114
+          div.stage-pill "Suggested Undergraduate Course Order (Ye" @ x60 y2010 1320x212
+          div.grid-3 "Subject 1 · WB2 · Year 2 Foundation Ther" @ x60 y2237 1320x673
+      section#problem-solving.showcase-section "24 REALISTIC COMPO @ x0 y2947 1440x828
+        div.section-inner "24 REALISTIC COMPOSITE PLANT CASES · FOG" @ x60 y3058 1320x604
+          h2.section-title "Start from a Realistic Plant Upset — Not" @ x60 y3096 1320x114
+          div.grid-2 "4 Engineering Progression Tiers (24 Educ" @ x60 y3219 1320x443
+      section#whitebox-copilot.showcase-section "WHITE-BOX PROOFS  @ x0 y3775 1440x934
+        div.section-inner "WHITE-BOX PROOFS · ERROR-SIGNATURE DETEC" @ x60 y3810 1320x863
+          h2.section-title "3-Stage White-Box Proofs & Validated Age" @ x60 y3848 1320x114
+          div.grid-3 "Stage 1 · Symbolic Equation Exact First-" @ x60 y3971 1320x278
+          div.diagram-shell "📊 ai4UCheE — 3-Zone AI-Native Chemical " @ x60 y4264 1320x409
+      section#calc-sheet-cta.showcase-section "PRELIMINARY EPC-STY @ x0 y4709 1440x961
+        div.section-inner "PRELIMINARY EPC-STYLE CALCULATION SHEETS" @ x60 y4744 1320x890
+          h2.section-title "From Classroom Intuition to Preliminary " @ x60 y4782 1320x114
+  no findings
+
+Summary: 0 errors, 0 warnings. Fix errors first, re-run, then review the screenshots.

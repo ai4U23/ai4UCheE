@@ -2,7 +2,7 @@
 
 Canonical URL: https://chemeng.ai4u.now/
 Workbench URL: https://chemeng.ai4u.now/app
-Last Updated: 2026-11-01
+Last Updated: 2026-11-29
 
 `ai4UCheE` (`https://chemeng.ai4u.now`) is a bi-directional agent-native chemical engineering workbench organized by **Year 2–4 Chemical Engineering Curriculum Progression**, blending **6 canonical reference textbooks** for both **chemical engineering students (`🎓 Learn Mode`, default on `/app` via `wb2-thermo-dippr`)** and **plant/process engineers (`🏭 Plant Mode`)**.
 

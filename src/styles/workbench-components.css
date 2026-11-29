@@ -58,7 +58,7 @@ nav.wb-toolbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))
 .scrubbable-input:hover { border-color: var(--accent-secondary); }
 .scrubbable-input[data-agent-selected="true"] { border-color: var(--maize); box-shadow: 0 0 0 1px var(--maize); }
 .scrubbable-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; font-size: 12px; font-weight: 500; gap: 4px; min-width: 0; }
-.scrubbable-handle { cursor: ew-resize; user-select: none; padding: 2px 6px; border-radius: 4px; background: var(--bg-panel); color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scrubbable-handle { cursor: ew-resize; user-select: none; padding: 2px 6px; border-radius: 4px; background: var(--bg-panel); color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; box-sizing: border-box; min-width: 44px; min-height: 44px; }
 .scrubbable-chip-btn { font-size: 11px; padding: 2px 8px; border-radius: 6px; flex-shrink: 0; color: var(--ink-muted); }
 .scrubbable-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .scrubbable-slider { flex: 1.25; accent-color: var(--accent-primary); padding: 0; height: 4px; cursor: pointer; border: none; background: transparent; min-width: 56px; }
@@ -109,7 +109,9 @@ nav.wb-toolbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))
 .wb-verdict.fail { border-color: var(--status-warn); color: var(--status-warn); background: rgba(180, 83, 9, 0.08); }
 .wb-coaching { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--status-warn); background: rgba(180, 83, 9, 0.08); border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.55; color: var(--ink-primary); }
 .wb-chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-grid); background: var(--bg-elevated); color: var(--ink-primary); }
-.wb-crop-stage { position: relative; min-height: 292px; background: var(--bg-elevated); border: 1px solid var(--border-grid); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--accent-primary); cursor: pointer; }
+/* SVG Scrub Guard: never scale() or translateY() this stage or an svg root. */
+.wb-crop-stage { position: relative; min-height: 292px; background: var(--bg-elevated); border: 1px solid var(--border-grid); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--accent-primary); cursor: pointer; transform: none; }
+.wb-crop-stage svg, .dippr-envelope > svg { transform: none; }
 .wb-crop-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 12px; color: var(--ink-muted); font-size: 13px; width: 100%; }
 .wb-crop-img { max-width: 100%; max-height: 320px; border-radius: 4px; display: block; }
 .wb-crosshair-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
