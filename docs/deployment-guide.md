@@ -21,6 +21,7 @@ ChemEng's Intelligent Workbench (`ai4UCheE`) is deployed on the **`chemeng`** AW
   - `Introduction to Chemical Engineering Thermodynamics 9th -- Hendrick Van Ness, Michael  Abbott, Joseph Mauk Smith, Mark -- 9th Edition, PT, 2021.pdf` (76.2 MB)
   - `Separation Process Principles with Applications Using -- J_ D_ Seader, Ernest J_ Henley, D_ Keith Roper -- 4, 2015-12-23.pdf` (7.2 MB)
   - `Chemical Process Safety- Fundamentals with Applications, 4th -- Daniel A_ Crowl & Joseph F_ Louvar -- 2019.pdf` (23.4 MB)
+- **Local FTS5 Corpus Index (`out/textbook-corpus/textbooks-fts.sqlite`, gitignored):** Stays on the local Mac Studio workstation (`out/` and `*.sqlite` in `.gitignore`). On the Lightsail VPS where `textbooks-fts.sqlite` is absent, `/api/v1/textbooks/{stats,search,tables}` and Tier-2 Co-Pilot degrade cleanly to `source_mode: "toc_fallback"` + the built-in 12-table curated catalog (`CHE_TEXTBOOK_FTS_DB` can point to an optional synced SQLite copy if desired).
 - **Cloudflare Tunnel (`chemie-workbench`)**:
   - Tunnel ID: `6aeedb2a-9324-4c9a-b75e-650ca6731f7d`
   - DNS CNAME: `chemeng.ai4u.now` -> `6aeedb2a-9324-4c9a-b75e-650ca6731f7d.cfargotunnel.com` (primary; legacy alias `chemie.ai4u.now` -> same target)

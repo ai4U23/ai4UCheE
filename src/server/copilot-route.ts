@@ -7,6 +7,7 @@ import {
   type CopilotRequest,
   type CopilotResponse,
 } from '../actions/copilot-responder';
+import { fetchCopilotTextbookEvidence } from './copilot-corpus-rag';
 
 export const GATEWAY_DEFAULT_URL = 'https://gateway.ai4u.now';
 export const GATEWAY_DEFAULT_MODEL = 'gemini-4-argon-low';
@@ -78,8 +79,14 @@ export async function callGeminiGateway(
   const parsed = CopilotRequestSchema.parse(raw) as CopilotRequest;
   const tier1 = await runCopilotResponder(parsed, { emitUi: false });
   if (tier2Eligible()) {
-    const chips = parsed.selectedChips.map((c) => c.label ?? c.chipId).join(', ') || 'none';
+    const chipLabels = parsed.selectedChips.map((c) => c.label ?? c.chipId);
+    const chips = chipLabels.join(', ') || 'none';
     const live = (parsed.payload ?? {}) as { inputs?: unknown; metrics?: unknown; summary?: unknown };
+    const rag = await fetchCopilotTextbookEvidence({
+      prompt: parsed.prompt,
+      activeWorkbench: parsed.activeWorkbench,
+      selectedChips: chipLabels,
+    });
     const userContent = [
       `<current-screen workbench="${parsed.activeWorkbench}" personaMode="${parsed.personaMode}"${parsed.locale === 'vi' ? ' locale="vi"' : ''}>`,
       tier1.adaptiveMeta?.studentProfileXml ?? '<student-profile scaffolding="guided" />',
@@ -89,6 +96,12 @@ export async function callGeminiGateway(
       `Live metrics: ${JSON.stringify(live.metrics ?? {})}`,
       `Selected chips: ${chips}`,
       `Tier-1 deterministic baseline: ${tier1.reply}`,
+      ...(rag.evidenceXml
+        ? [
+            rag.evidenceXml,
+            'Ground numerical/theoretical claims in <textbook-evidence> when relevant and cite page numbers.',
+          ]
+        : []),
       `User prompt: ${parsed.prompt}`,
     ].join('\n');
     const llmText = await postChatCompletion(userContent);
@@ -99,7 +112,7 @@ export async function callGeminiGateway(
         model,
         gatewayUrl: baseUrl,
         tier: 'tier2-gemini-4-argon-low',
-        citations: tier1.citations,
+        citations: Array.from(new Set([...(tier1.citations ?? []), ...rag.citations])),
         genUiCards: tier1.genUiCards,
         actionMutations: (extractActionMutations(llmText) as typeof tier1.actionMutations) ?? tier1.actionMutations,
         adaptiveMeta: tier1.adaptiveMeta,
@@ -118,6 +131,6 @@ export function registerCopilotRoute(app: Express): void {
     }
   });
   app.get('/api/copilot/status', (_req: Request, res: Response): void => {
-    res.json({ ok: true, gatewayUrl: baseUrl, model, tier2: tier2Eligible() });
+    res.json({ ok: true, gatewayUrl: baseUrl, model, tier2: tier2Eligible(), ragEnabled: true });
   });
 }

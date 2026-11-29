@@ -4,7 +4,14 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from pdf.textbook_corpus import list_textbooks, search_fogler_epub, search_pdf_textbook_toc
+from pdf.textbook_corpus import (
+    get_chunk_detail,
+    get_corpus_stats,
+    is_fts_available,
+    list_textbooks,
+    search_textbook_corpus,
+)
+from pdf.textbook_table_index import search_textbook_tables
 from solvers.kinetics_reactors import solve_kinetics_reactor
 
 router = APIRouter(prefix="/api/v1", tags=["kinetics-and-textbooks"])
@@ -47,20 +54,40 @@ def textbooks_catalog() -> dict:
     }
 
 
+@router.get("/textbooks/stats")
+def textbooks_stats() -> dict:
+    return get_corpus_stats()
+
+
 @router.get("/textbooks/search")
 def textbooks_search(
     q: str = Query(default="levenspiel"),
     book_id: str | None = Query(default=None),
+    tables_only: bool = Query(default=False),
     max_results: int = Query(default=10, ge=1, le=30),
 ) -> dict:
-    results = []
-    if book_id in (None, "all", "fogler-7e"):
-        results.extend(search_fogler_epub(q, max_results=max_results))
-    for pdf_id in ("perry-9e", "bsl-2e", "svna-9e", "seader-4e", "crowl-4e"):
-        if book_id in (None, "all", pdf_id):
-            results.extend(search_pdf_textbook_toc(pdf_id, q, max_results=max_results))
+    results = search_textbook_corpus(q, book_id=book_id, max_results=max_results, tables_only=tables_only)
     return {
         "query": q,
         "book_id": book_id or "all",
+        "tables_only": tables_only,
+        "source_mode": "fts5" if is_fts_available() else "toc_fallback",
         "results": results[:max_results],
     }
+
+
+@router.get("/textbooks/tables")
+def textbooks_tables(
+    q: str = Query(default=""),
+    book_id: str | None = Query(default=None),
+    max_results: int = Query(default=12, ge=1, le=30),
+) -> dict:
+    return search_textbook_tables(q, book_id=book_id, max_results=max_results)
+
+
+@router.get("/textbooks/chunk/{book_id}/{chunk_id:path}")
+def textbooks_chunk_detail(book_id: str, chunk_id: str) -> dict:
+    detail = get_chunk_detail(book_id, chunk_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail=f"Chunk not found: {book_id}/{chunk_id}")
+    return detail

@@ -17,6 +17,7 @@ import {
 import { getTroubleshootingCopy, localizeFoglerSpec } from '../../lib/i18n/vi-troubleshooting-copy';
 import { getStudentProfile, subscribeStudentProfile } from '../../lib/student-adaptive-model';
 import { KaTeXBlock } from '../ui/katex-block';
+import { StageCorpusEvidencePopover } from './stage-corpus-evidence-popover';
 
 export interface HypothesisTroubleshootingBoardProps {
   workbenchId: WorkbenchId;
@@ -154,6 +155,7 @@ export const HypothesisTroubleshootingBoard: React.FC<HypothesisTroubleshootingB
               <button type="button" data-testid="stage-review-theory-btn" onClick={handleInspectTheoryAndHandbook} style={{ marginTop: '6px' }}>
                 {ts.boardConfirmTheoryBtn(stageStatus.stage3TheoryDone)}
               </button>
+              <StageCorpusEvidencePopover key={spec.caseId} queryHint={spec.fundamentalTheory.equationTitle} workbenchId={workbenchId} locale={locale} />
             </div>
           </div>
 
