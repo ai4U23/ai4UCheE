@@ -64,28 +64,51 @@ def _format_citation(
     return f"[{short_title}, '{heading}', PDF {page_lbl}]"
 
 
+def _fts_rows(
+    conn: sqlite3.Connection, fts_q: str, book_id: str | None, tables_only: bool, max_results: int
+) -> list[tuple]:
+    """Run one ranked FTS5 MATCH query; identical filter composition as search_fts."""
+    sql = (
+        "SELECT c.book_id, c.short_title, c.slice_id, c.chunk_id, "
+        "c.page_start, c.page_end, c.content "
+        "FROM chunks_fts f JOIN chunks c ON c.id = f.rowid WHERE chunks_fts MATCH ? "
+    )
+    params: list[Any] = [fts_q]
+    if book_id and book_id != "all":
+        sql += "AND c.book_id = ? "
+        params.append(book_id)
+    if tables_only:
+        sql += "AND c.content LIKE ? "
+        params.append(f"%{TABLE_MARKER}%")
+    return conn.execute(sql + "ORDER BY f.rank LIMIT ?", [*params, max_results]).fetchall()
+
+
+def _prefix_fts_query(tokens: list[str]) -> str:
+    """Zero-hit retry form: drop each token's last char into a quoted-prefix match.
+
+    Covers PDF letter-subscript splits where Perry prints "(NPSH)A" and the chunker
+    stores "npsh" + "a", so exact tokens like "NPSHa" match nothing. Only consulted
+    when the exact AND query returns zero rows (never widens an existing hit set).
+    """
+    parts = [f'"{t[:-1]}"*' if len(t) >= 4 else f'"{t}"' for t in tokens]
+    return " AND ".join(parts)
+
+
 def search_fts(
     book_id: str | None, query: str, max_results: int = 10, tables_only: bool = False
 ) -> list[dict[str, Any]]:
     """Query local SQLite FTS5 textbook index in read-only mode; returns [] when absent."""
+    tokens = re.findall(r"[A-Za-z0-9_.\-]+", query.strip())[:8]
     fts_q = _build_fts_query(query)
     conn = _connect_ro() if fts_q else None
     if conn is None:
         return []
     try:
-        sql = (
-            "SELECT c.book_id, c.short_title, c.slice_id, c.chunk_id, "
-            "c.page_start, c.page_end, c.content "
-            "FROM chunks_fts f JOIN chunks c ON c.id = f.rowid WHERE chunks_fts MATCH ? "
-        )
-        params: list[Any] = [fts_q]
-        if book_id and book_id != "all":
-            sql += "AND c.book_id = ? "
-            params.append(book_id)
-        if tables_only:
-            sql += "AND c.content LIKE ? "
-            params.append(f"%{TABLE_MARKER}%")
-        rows = conn.execute(sql + "ORDER BY f.rank LIMIT ?", [*params, max_results]).fetchall()
+        rows = _fts_rows(conn, fts_q, book_id, tables_only, max_results)
+        if not rows:
+            prefix_q = _prefix_fts_query(tokens)
+            if prefix_q and prefix_q != fts_q:
+                rows = _fts_rows(conn, prefix_q, book_id, tables_only, max_results)
     except sqlite3.Error:
         return []
     finally:

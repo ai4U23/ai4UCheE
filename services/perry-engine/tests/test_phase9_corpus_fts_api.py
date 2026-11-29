@@ -66,6 +66,31 @@ def test_textbooks_tables_endpoint_fts5() -> None:
     assert len(row["preview"]) <= 320
 
 
+def test_textbooks_search_letter_subscript_prefix_fallback() -> None:
+    """NPSHa prints as "(NPSH)A" in Perry — chunker stores "npsh" + "a", so the exact
+    AND token query hits zero rows. The zero-hit retry must recover via quoted prefix."""
+    exact = client.get(
+        "/api/v1/textbooks/search",
+        params={"q": "NPSHa", "book_id": "perry-9e", "max_results": 5},
+    ).json()
+    assert exact["source_mode"] == "fts5"
+    assert len(exact["results"]) >= 1, "prefix fallback should recover (NPSH)A chunks"
+    assert any("NPSH" in r["snippet"].upper() for r in exact["results"])
+
+    combined = client.get(
+        "/api/v1/textbooks/search",
+        params={"q": "NPSHa pump", "max_results": 5},
+    ).json()
+    assert combined["source_mode"] == "fts5"
+    assert len(combined["results"]) >= 1
+    # Exact queries must keep their original behavior (fallback never widens a hit set).
+    untouched = client.get(
+        "/api/v1/textbooks/search",
+        params={"q": "levenspiel", "max_results": 5},
+    ).json()
+    assert len(untouched["results"]) >= 1
+
+
 def test_vps_fallback_when_fts_db_missing(monkeypatch) -> None:
     monkeypatch.setenv("CHE_TEXTBOOK_FTS_DB", "/nonexistent/textbooks-fts.sqlite")
     stats = client.get("/api/v1/textbooks/stats").json()
