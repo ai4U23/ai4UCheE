@@ -8,9 +8,24 @@ import { expect, test } from '@playwright/test';
 
 test.describe('gadget perf @ 4x throttle', () => {
   test('both calculators p95 < 1500ms', async ({ browser }) => {
-    const context = await browser.newContext({ cpuThrottling: 4 });
+    // Playwright 1.64 has no cpuThrottling context option (a passed-unknown key is silently
+    // ignored at runtime) — apply the real 4× rate over CDP, then measure.
+    const context = await browser.newContext();
     const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await page.goto('/index.html');
+    // This spec only makes sense against a server rooted at gadget/dist/ (plan 261113
+    // phase-04: `python3 -m http.server 5199 -d gadget/dist` + E2E_BASE_URL=…:5199).
+    // Against the suite/prod baseURL, /index.html is the SPA shell — skip, don't fail.
+    const isGadget = await page
+      .getByRole('tab', { name: /DIPPR/i })
+      .isVisible()
+      .catch(() => false);
+    if (!isGadget) {
+      await context.close();
+      test.skip(true, 'Served /index.html is not gadget/dist — see plan 261113 phase-04 invocation');
+    }
 
     // --- DIPPR tab ---
     const dipprTab = page.getByRole('tab', { name: /DIPPR/i });
