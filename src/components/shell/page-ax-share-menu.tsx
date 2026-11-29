@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { getClientAppState } from '../../actions/view-screen';
 import { usePersonaTheme } from '../../context/persona-theme-context';
+import { useEscapeClose } from '../../hooks/use-escape-close';
 import { getShellCopy } from '../../lib/i18n/vi-shell-dictionary';
 
 // Non-window fallback (tests/headless): the AWS public host.
@@ -32,6 +33,7 @@ export const PageAxShareMenu: React.FC = () => {
   const t = getShellCopy(locale);
   const [open, setOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<string>('');
+  useEscapeClose(open, () => setOpen(false));
 
   const announce = (msg: string) => {
     setToast(msg);

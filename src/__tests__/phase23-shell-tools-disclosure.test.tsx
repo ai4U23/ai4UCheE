@@ -65,4 +65,19 @@ describe('Phase 23 — ShellToolsDisclosure', () => {
     expect(screen.queryByTestId('shell-tools-toggle-btn')).toBeNull();
     expect(screen.getAllByTestId('open-showcase-guide-btn')).toHaveLength(1);
   });
+
+  it('Test 4 (R8 a11y ticket): Escape closes the open disclosure', () => {
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(max-width: 767px)',
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    mountTools();
+    const toggle = screen.getByTestId('shell-tools-toggle-btn');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    fireEvent(window, new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
 });

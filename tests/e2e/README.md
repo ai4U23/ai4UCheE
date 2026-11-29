@@ -36,3 +36,20 @@ E2E_BASE_URL=https://chemeng.ai4u.now npm run test:e2e  # against prod, post-dep
 - `workers: 1` — mission state is app-global; keep suites serial.
 - API-dependent paths (copilot NL what-if, SQLite export, PDF crop) stay OUT of this
   suite; they need the API server + sidecar and remain manual-round territory.
+
+## Visibility assertions vs the house zero-surface pattern (R8 lesson)
+
+Playwright's `toBeVisible`/`toBeHidden` = *non-empty bounding box AND computed
+`visibility ≠ hidden`*. Two structural blind spots follow — both burned real time in R8:
+
+1. **Children of a `studio-drawer-collapsed` container never pass `toBeHidden`**: the
+   house pattern (framer-motion-surfaces.css) clips the CONTAINER (`width/height 0`,
+   `clip-path: inset(100%)`, `opacity: 0`) but children keep their own layout boxes —
+   clip-path/opacity/parent overflow don't affect the child's rect. Assert the
+   container (or the ARIA contract, e.g. `aria-expanded`) instead.
+2. **`toBeVisible` ignores ancestor clipping**: a popover clipped away by an
+   `overflow-x: auto` ancestor still has a box and reports "visible" — the T10c
+   disclosure popover shipped visually broken behind a green e2e until the
+   invariant-7 screenshot pass caught it. **The screenshot pass is the arbiter of
+   visual truth; DOM assertions are DOM truth.** Always run the fresh-viewport
+   screenshot sweep (AGENTS.md invariant 7) for layout/popover changes.

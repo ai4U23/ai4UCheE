@@ -10,6 +10,7 @@
 // would clip an absolutely-positioned popover hanging below it (caught by the R8
 // invariant-7 screenshot pass).
 import React, { useEffect, useRef, useState } from 'react';
+import { useEscapeClose } from '../../hooks/use-escape-close';
 
 const PHONE_QUERY = '(max-width: 767px)';
 
@@ -38,6 +39,7 @@ export const ShellToolsDisclosure: React.FC<ShellToolsDisclosureProps> = ({ togg
   const phone = useIsPhoneViewport();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [anchor, setAnchor] = useState<{ top: number; right: number } | null>(null);
+  useEscapeClose(open, () => setOpen(false));
 
   useEffect(() => {
     if (!phone) setOpen(false);

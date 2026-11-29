@@ -3,6 +3,7 @@
 // `equation-proof-card`, presets the trap scenario via the mutation bus, tracks DIY (+35%) vs
 // Auto-Fix (+12%) mastery in `student-adaptive-model.ts`, and mounts `AdaptiveRecommendationRail`.
 import React, { useEffect, useRef, useState } from 'react';
+import { useEscapeClose } from '../../hooks/use-escape-close';
 import { agentNative } from '../../actions/define-action';
 import { dispatchWorkbenchMutation, getClientAppState, subscribeClientAppState, type WorkbenchLivePayload } from '../../actions/view-screen';
 import { usePersonaTheme } from '../../context/persona-theme-context';
@@ -19,8 +20,11 @@ import { ProblemLibraryBrowser } from './problem-library-browser';
 
 export const GuidedMissionBar: React.FC = () => {
   const [collapsed, setCollapsed] = useState<boolean>(false);
+
   const [libraryOpen, setLibraryOpen] = useState<boolean>(false);
   const [showScorecardDrawer, setShowScorecardDrawer] = useState<boolean>(false);
+  useEscapeClose(showScorecardDrawer, () => setShowScorecardDrawer(false));
+
   const [activeMission, setActiveMission] = useState<GuidedMissionScenario | null>(null);
   const [profile, setProfile] = useState<StudentProfileState>(() => getStudentProfile());
   const usedAutoFixRef = useRef<boolean>(false);
@@ -150,8 +154,10 @@ export const GuidedMissionBar: React.FC = () => {
             </button>
           </>
         )}
+        {/* Collapse affordance — was unconditionally studio-drawer-collapsed, i.e. zero-surface
+            dead on ALL viewports (R8 kongming ticket): collapsed could never become true. */}
         <button
-          type="button" className="studio-drawer-collapsed" data-testid="toggle-mission-bar"
+          type="button" data-testid="toggle-mission-bar"
           aria-label={t.missionsToggleAria(collapsed)} onClick={() => setCollapsed(!collapsed)}
         >
           {t.missionsToggleBtn(collapsed)}
