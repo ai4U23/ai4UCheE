@@ -167,12 +167,30 @@ code, pre, .mono {
 
 @media (max-width: 767px) {
   .shell-header { grid-template-columns: minmax(0, 1fr); justify-items: stretch; padding: 8px 12px; gap: 8px; }
-  .shell-header > .wb-actions-row, .brand-identity { flex-wrap: wrap; justify-content: flex-start; white-space: normal; gap: 4px; }
-  .shell-header > .mission-bar { max-width: 100%; flex-wrap: wrap; padding: 4px 8px; gap: 4px; }
+  .brand-identity { flex-wrap: wrap; justify-content: flex-start; white-space: normal; gap: 4px; }
+  /* Actions row: single-row scrollable rail like the mission bar (house pattern) — VI
+   * labels made wrap hit 82px/2 lines @320 (R8); persona tabs sit first, the Tools ▾
+   * disclosure clips last, and page-level overflowX stays 0 (inner scroll). */
+  .shell-header > .wb-actions-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; white-space: normal; gap: 4px; }
+  /* Rail children keep intrinsic width (base .wb-actions-row is flex-wrap:wrap, so the
+   * nested persona tablist otherwise stacks its pills when the outer rail squeezes it). */
+  .shell-header > .wb-actions-row > * { flex-shrink: 0; }
+  /* Mission bar keeps its base design (workbench-components.css:69): a single-row
+   * scrollable pill rail — the old ≤767 flex-wrap overrides turned it into a 2-line
+   * block (86px @320, R8) and blew the masthead gate. Base nowrap + overflow-x:auto
+   * scrolls instead of wrapping; page-level overflowX stays 0 (inner scroll). */
+  .shell-header > .mission-bar { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 4px 8px; gap: 4px; }
   nav.wb-toolbar { grid-template-columns: 1fr; }
-  .mission-bar { flex-wrap: wrap; }
-  .mission-bar button { white-space: normal; }
   button, select, input { min-height: 44px; min-width: 44px; }
+  /* Header-pill exemption restoring DESIGN.md's documented "compact 36px header buttons"
+   * (the 44px rule above had silently overridden it and pushed the masthead to 229-309px
+   * vs the REVIEW.md ≤165px gate). Scoped to the shell chrome only — in-canvas controls
+   * keep their 44px touch targets. WCAG 2.5.8 AA (24px) still passes; 2.5.5 44px is AAA. */
+  .shell-header button, .shell-header select, .shell-header input { min-height: 36px; min-width: 36px; }
+  /* VI subject labels wrap the brand row (R8: 76px brand line @375) — cap + ellipsis;
+   * the full label stays reachable via the pill's title tooltip. */
+  .shell-header .lab-switcher-pill { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shell-header .brand-eyebrow { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chat-drawer { position: static; max-height: none; }
 }
 

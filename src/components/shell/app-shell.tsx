@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { dispatchWorkbenchMutation } from '../../actions/view-screen';
-import { usePersonaTheme, type PersonaMode, type WorkbenchId } from '../../context/persona-theme-context';
+import { usePersonaTheme, type WorkbenchId } from '../../context/persona-theme-context';
 import { FRAMER_LAYOUT_SPRING } from '../../lib/framer-motion-tokens';
 import { getBrand } from '../../lib/brand';
 import { isEmbedSession } from '../../lib/embed-token-store';
@@ -15,6 +15,8 @@ import { AgentChatDrawer } from './agent-chat-drawer';
 import { GuidedMissionBar } from './guided-mission-bar';
 import { LocaleSwitcherPill } from './locale-switcher-pill';
 import { PageAxShareMenu } from './page-ax-share-menu';
+import { PersonaPill } from './persona-pill';
+import { ShellToolsDisclosure } from './tools-disclosure';
 import { ShowcaseVideoModal } from './showcase-video-modal';
 import { TokenExpiredBanner } from './token-expired-banner';
 
@@ -69,24 +71,6 @@ export const AppShell: React.FC<AppShellProps> = ({
     );
   };
 
-  const renderPersonaButton = (mode: PersonaMode, label: string) => {
-    const active = personaMode === mode;
-    return (
-      <button
-        key={mode}
-        type="button"
-        role="tab"
-        aria-selected={active}
-        data-testid={`persona-${mode}`}
-        className={`persona-btn ${active ? 'active' : ''}`}
-        onClick={() => setPersonaMode(mode)}
-      >
-        {active && <motion.span layoutId="active-persona-pill" className="motion-pill framer-pill-glow" transition={FRAMER_LAYOUT_SPRING} />}
-        <span>{label}</span>
-      </button>
-    );
-  };
-
   const isVerifierActive = activeWorkbench === 'wb1-visual-verifier';
 
   return (
@@ -123,35 +107,39 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div className="wb-actions-row">
           <LocaleSwitcherPill />
           <div className="wb-actions-row" role="tablist" aria-label="Persona Lens Switcher">
-            {renderPersonaButton('learn', t.learnLabel)}
-            {renderPersonaButton('plant', t.plantLabel)}
+            <PersonaPill mode="learn" label={t.learnLabel} active={personaMode === 'learn'} onToggle={setPersonaMode} />
+            <PersonaPill mode="plant" label={t.plantLabel} active={personaMode === 'plant'} onToggle={setPersonaMode} />
           </div>
-          <button
-            type="button"
-            data-testid="tab-wb1-visual-verifier"
-            aria-pressed={isVerifierActive}
-            className={`persona-btn ${isVerifierActive ? 'active' : ''}`}
-            title="Cross-subject utility tool: inspect calibrated Perry's/BSL/Seader charts & high-DPI PDF page crops for any subject"
-            onClick={openVisualVerifierTool}
-          >
-            {isVerifierActive && <motion.span layoutId="active-verifier-pill" className="motion-pill framer-pill-glow" transition={FRAMER_LAYOUT_SPRING} />}
-            <span>{t.chartsBtn}</span>
-          </button>
-          <button type="button" data-testid="export-calc-sheet-btn" onClick={onExportCalcSheet}>
-            {t.calcSheetBtn}
-          </button>
-          <button
-            type="button"
-            data-testid="open-showcase-guide-btn"
-            title="Watch the Remotion Video Guide & explore the ai4UCheE Feature Showcase"
-            onClick={() => setShowTourModal(true)}
-          >
-            {t.guideBtn}
-          </button>
-          {/* Embed sessions hide the whole share group: Copy-URL carries a chemeng.ai4u.now
-              canonical, "View as Markdown" + the ChatGPT/Claude/Perplexity links all navigate
-              the student's tab away from SharePoint (plan 261111 ak-fix). */}
-          {!isEmbedSession() && <PageAxShareMenu />}
+          {/* Phone (≤767px): tertiary tools collapse behind a ▾ pill to honor the DESIGN.md
+              36px compact-header intent; desktop + jsdom render them inline unchanged. */}
+          <ShellToolsDisclosure toggleLabel={t.toolsBtn}>
+            <button
+              type="button"
+              data-testid="tab-wb1-visual-verifier"
+              aria-pressed={isVerifierActive}
+              className={`persona-btn ${isVerifierActive ? 'active' : ''}`}
+              title="Cross-subject utility tool: inspect calibrated Perry's/BSL/Seader charts & high-DPI PDF page crops for any subject"
+              onClick={openVisualVerifierTool}
+            >
+              {isVerifierActive && <motion.span layoutId="active-verifier-pill" className="motion-pill framer-pill-glow" transition={FRAMER_LAYOUT_SPRING} />}
+              <span>{t.chartsBtn}</span>
+            </button>
+            <button type="button" data-testid="export-calc-sheet-btn" onClick={onExportCalcSheet}>
+              {t.calcSheetBtn}
+            </button>
+            <button
+              type="button"
+              data-testid="open-showcase-guide-btn"
+              title="Watch the Remotion Video Guide & explore the ai4UCheE Feature Showcase"
+              onClick={() => setShowTourModal(true)}
+            >
+              {t.guideBtn}
+            </button>
+            {/* Embed sessions hide the whole share group: Copy-URL carries a chemeng.ai4u.now
+                canonical, "View as Markdown" + the ChatGPT/Claude/Perplexity links all navigate
+                the student's tab away from SharePoint (plan 261111 ak-fix). */}
+            {!isEmbedSession() && <PageAxShareMenu />}
+          </ShellToolsDisclosure>
         </div>
       </header>
       <ShowcaseVideoModal

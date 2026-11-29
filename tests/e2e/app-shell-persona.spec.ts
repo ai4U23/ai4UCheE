@@ -3,7 +3,7 @@
 // (Mission-active overflow lives in mission-solve.spec.ts — R4's lesson is that
 // both states must be checked independently.)
 import { expect, test } from '@playwright/test';
-import { expectNoOverflowAtAllViewports, rectsOf } from './helpers';
+import { expectNoOverflowAtAllViewports, rectsOf, toggleLocale } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/app', { waitUntil: 'domcontentloaded' });
@@ -61,5 +61,39 @@ test('T10b — DEF-1 regression: header zones pairwise disjoint at 1280/1440/168
         `${a}×${b} rects intersect @${w} (${xOverlap}px × ${yOverlap}px)`
       ).toBe(false);
     }
+  }
+});
+
+// T10c — masthead guard (R8 ak-fix, kongming-endorsed): DESIGN.md's "compact 36px header
+// buttons" + the phone ▾ tools disclosure make the REVIEW.md ≤165px masthead gate hold on
+// phone again (~150px). Assert in BOTH locales — VI labels are longer and wrap the brand
+// row (R8 measured 261px EN-only-blind); ellipsis caps on the lab pill + eyebrow keep it
+// one line. No 768 assertion — the disclosure is phone-scoped by design.
+test('T10c — masthead ≤160px @375+320 in EN and VI, phone tools disclosure works', async ({ page }) => {
+  for (const [w, h] of [[375, 812], [320, 812]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(350);
+
+    // EN: gate + disclosure toggle present, popover opens with the tertiary tools.
+    const enH = await page.evaluate(() => Math.round(document.querySelector('.shell-header')!.getBoundingClientRect().height));
+    expect(enH, `masthead EN @${w}`).toBeLessThanOrEqual(160);
+    await expect(page.getByTestId('shell-tools-toggle-btn')).toBeVisible();
+    await page.getByTestId('shell-tools-toggle-btn').click();
+    await expect(page.getByTestId('export-calc-sheet-btn')).toBeVisible();
+    await page.getByTestId('shell-tools-toggle-btn').click();
+    // Child toBeHidden never passes under the house zero-surface pattern (children keep
+    // layout boxes inside the clipped container) — assert the container + ARIA contract.
+    await expect(page.getByTestId('shell-tools-toggle-btn')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('shell-tools-popover')).toBeHidden();
+
+    // VI: same gate after the locale sweep lands.
+    expect(await toggleLocale(page)).toBe('vi');
+    await page.waitForTimeout(400);
+    const viH = await page.evaluate(() => Math.round(document.querySelector('.shell-header')!.getBoundingClientRect().height));
+    expect(viH, `masthead VI @${w}`).toBeLessThanOrEqual(160);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `overflowX VI @${w}`).toBeLessThanOrEqual(0);
+
+    await toggleLocale(page); // restore EN for the next width
   }
 });

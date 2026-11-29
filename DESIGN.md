@@ -7,7 +7,7 @@
 - **Register:** Product + Reference Atlas (`Learn Mode` for ChE students · `Plant Mode` for EPC/process engineers).
 - **Character & World:** Scholarly, exact, tactile — printed chemical engineering handbooks, calibrated log-log nomographs, and control-room P&ID calculation sheets on warm archival paper (`#FBF6EC` / `#F5F0E0`) with deep navy ink (`#071A33`) and brass/maize calibration accents (`#E8C547`).
 - **3-Zone AI-Native Studio ("1 Bar · 1 Canvas · 1 Agent"):**
-  - **Zone 1 (Top Studio Bar):** Compact dark masthead (`#071A33`) with `ai4UCheE` brand + 5-second value-prop eyebrow (`6-Book ChE Solver · 55+ Charts · 24 Plant Problems`), `<Active Subject> · 5 Labs ▾` switcher, `L1 · L2 · L3 · L4 · Browse All 24 Problems ▾` launcher, `Learn` / `Plant` persona switcher, `Charts` (`WB1`), `Calc Sheet`, and `Share / AI` (`<PageAxShareMenu />`).
+  - **Zone 1 (Top Studio Bar):** Compact dark masthead (`#071A33`) with `ai4UCheE` brand + 5-second value-prop eyebrow (`6-Book ChE Solver · 55+ Charts · 24 Plant Problems`), `<Active Subject> · 5 Labs ▾` switcher, `L1 · L2 · L3 · L4 · Browse All 24 Problems ▾` launcher, `Learn` / `Plant` persona switcher, `Charts` (`WB1`), `Calc Sheet`, and `Share / AI` (`<PageAxShareMenu />`). On phone (`≤767px`) the tertiary tools (`Charts` / `Calc Sheet` / `Guide` / `Share / AI`) collapse behind one locale-aware `Tools ▾` disclosure (`<ShellToolsDisclosure />`, matchMedia-gated; inline on desktop + jsdom) so the actions row stays a single compact line.
   - **Zone 2 (Interactive Engineering Canvas):** Primary interactive SVG diagram/nomograph + single-line `34px` `<ScrubbableNumberInput />` dials above the fold; progressive-disclosure drawers (`Show Math Proofs`, `More Diagrams`, `6-Stage Investigation`) below.
   - **Zone 3 (Sticky AI Co-Pilot Inspector):** Live `<current-screen>` sync pill, inline `genui-stream` proof cards, Point-and-Ask chip tray (`+ Ask`), 1-tap What-If quick actions, and natural-language slider mutation composer.
 
@@ -57,7 +57,7 @@
 ## Responsive Breakpoints
 - **`> 1120px` (Desktop Studio):** 1-row `.shell-header` (`grid-template-columns: auto 1fr auto`) + 2-column `.shell-workspace` (`minmax(0, 1.78fr) minmax(320px, 370px)`).
 - **`768px–1120px` (Tablet):** 2-row `.shell-header` (`grid-template-columns: 1fr auto` with `.mission-bar` spanning `1 / -1` on row 2) so zero horizontal overflow occurs at `768×1024`; `.shell-workspace` and `.wb-split` stack to `minmax(0, 1fr)` below `1080px`.
-- **`≤ 767px` (Mobile & 320px Reflow):** Single-column header and workspace, `44px` touch targets on canvas controls, compact `36px` header buttons so the masthead stays `≤ 20%` of viewport height.
+- **`≤ 767px` (Mobile & 320px Reflow):** Single-column header and workspace, `44px` touch targets on canvas controls, compact `36px` header buttons so the masthead stays `≤ 20%` of viewport height — enforced by e2e `T10c` (`≤160px` @375+320, EN+VI; the `Tools ▾` disclosure keeps the actions row a single line).
 
 ## Voice, Tone & Do / Don't
 - **Do:** Pair every calculated number with its physical unit (`psig` vs. `psia`), explicit friction basis (`f_F` vs. `f_D = 4·f_F`), and bracketed textbook anchor (`[Perry's 9th Ed., Fig. 6-9, p. 6-10]`).

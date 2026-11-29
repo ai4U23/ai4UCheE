@@ -75,6 +75,7 @@ export interface ShellCopy {
   calcSheetBtn: string;
   guideBtn: string;
   shareBtn: string;
+  toolsBtn: string;
   copyMarkdownLabel: string;
   viewMarkdownLabel: string;
   copyUrlLabel: string;
@@ -117,6 +118,7 @@ const SHELL_EN: ShellCopy = {
   calcSheetBtn: 'Calc Sheet',
   guideBtn: 'Guide',
   shareBtn: 'Share / AI',
+  toolsBtn: 'Tools',
   copyMarkdownLabel: 'Copy Page (Markdown)',
   viewMarkdownLabel: 'View as Markdown',
   copyUrlLabel: 'Copy Canonical URL',
@@ -159,6 +161,7 @@ const SHELL_VI: ShellCopy = {
   calcSheetBtn: 'Bản tính',
   guideBtn: 'Hướng dẫn',
   shareBtn: 'Chia sẻ',
+  toolsBtn: 'Công cụ',
   copyMarkdownLabel: 'Sao chép trang (Markdown)',
   viewMarkdownLabel: 'Xem dạng Markdown',
   copyUrlLabel: 'Sao chép URL chuẩn',
