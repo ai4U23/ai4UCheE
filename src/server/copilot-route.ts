@@ -15,6 +15,7 @@ export const GATEWAY_DEFAULT_MODEL = 'gemini-4-argon-low';
 const baseUrl = (process.env.GATEWAY_URL || GATEWAY_DEFAULT_URL).replace(/\/+$/, '');
 const apiKey = process.env.GATEWAY_API_KEY; // # guard:allow-env-credential (server-only)
 const model = process.env.GATEWAY_MODEL || GATEWAY_DEFAULT_MODEL;
+const gatewayTimeoutMs = Math.max(1000, Number(process.env.GATEWAY_TIMEOUT_MS || 15000));
 
 /** Brand-identity opening sentence; default values preserve today's exact string (PVU edition overrides via env). */
 export function buildSystemPrompt(brandAppName: string, brandOrigin: string): string {
@@ -55,7 +56,7 @@ async function postChatCompletion(userContent: string): Promise<string | null> {
     const res = await fetch(`${baseUrl}/v1/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(4500),
+      signal: AbortSignal.timeout(gatewayTimeoutMs),
       body: JSON.stringify({
         model,
         temperature: 0.2,
