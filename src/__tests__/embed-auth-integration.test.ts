@@ -124,7 +124,7 @@ describe('embed auth gate — flag ON, real server', () => {
 
   it('copilot limiter 429s past the per-minute cap', async () => {
     const statuses: number[] = [];
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 65; i++) {
       const res = await fetch(`${base}/api/copilot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${mint()}` },
@@ -135,9 +135,11 @@ describe('embed auth gate — flag ON, real server', () => {
     expect(statuses.filter((s) => s === 429).length).toBeGreaterThan(0);
   });
 
-  it('copilot limiter buckets per X-Client-Id — classroom NAT isolation (real server)', async () => {
-    const saved = process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN;
+  it('copilot limiter buckets per X-Client-Id and enforces CHE_COPILOT_IP_RATE_LIMIT_PER_MIN ceiling', async () => {
+    const savedClient = process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN;
+    const savedIp = process.env.CHE_COPILOT_IP_RATE_LIMIT_PER_MIN;
     process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN = '2';
+    process.env.CHE_COPILOT_IP_RATE_LIMIT_PER_MIN = '6';
     const app = await bootApp();
     try {
       const fire = (headers: Record<string, string>) =>
@@ -147,36 +149,50 @@ describe('embed auth gate — flag ON, real server', () => {
           body: '{}',
         });
       const cidA = { 'X-Client-Id': '11111111-1111-4111-8111-111111111111' };
-      const cidB = { 'X-Client-Id': '22222222-2222-4222-8222-222222222222' };
-      // Limiter runs BEFORE auth — 401s still count; no token needed to observe bucketing.
-      expect((await fire(cidA)).status).toBe(401); // bucket A: 1
-      expect((await fire(cidA)).status).toBe(401); // bucket A: 2
-      expect((await fire(cidA)).status).toBe(429); // A exhausted → per-client keying proven
-      expect((await fire(cidB)).status).toBe(401); // B independent of A
-      expect((await fire({ 'X-Client-Id': 'garbage' })).status).toBe(401); // ip bucket: 1
-      expect((await fire({})).status).toBe(401); // ip bucket: 2
-      expect((await fire({})).status).toBe(429); // ip exhausted → fallback keying proven
+      const cidB = { 'X-Client-Id': 'student_seat-02_pvu' };
+      expect((await fire(cidA)).status).toBe(401); // bucket A: 1, ip ceiling: 1
+      expect((await fire(cidA)).status).toBe(401); // bucket A: 2, ip ceiling: 2
+      expect((await fire(cidA)).status).toBe(429); // A exhausted -> per-client keying proven (ip ceiling: 3)
+      expect((await fire(cidB)).status).toBe(401); // B independent of A (ip ceiling: 4)
+      expect((await fire({ 'X-Client-Id': 'short' })).status).toBe(401); // ip fallback bucket: 1 (ip ceiling: 5)
+      expect((await fire({})).status).toBe(401); // ip fallback bucket: 2 (ip ceiling: 6)
+      // Rotating to a brand-new X-Client-Id is now stopped by CHE_COPILOT_IP_RATE_LIMIT_PER_MIN=6!
+      expect((await fire({ 'X-Client-Id': 'rotated_client_id_03' })).status).toBe(429);
     } finally {
       await app.close();
-      if (saved === undefined) delete process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN;
-      else process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN = saved;
+      if (savedClient === undefined) delete process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN;
+      else process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN = savedClient;
+      if (savedIp === undefined) delete process.env.CHE_COPILOT_IP_RATE_LIMIT_PER_MIN;
+      else process.env.CHE_COPILOT_IP_RATE_LIMIT_PER_MIN = savedIp;
     }
   });
 });
 
-describe('copilotRateKey (pure key matrix)', () => {
+describe('copilotRateKey (pure key matrix + bounded 2,000-key LRU)', () => {
   const req = (headers: Record<string, unknown>, ip = '203.0.113.9') =>
     ({ headers, ip }) as unknown as Parameters<typeof copilotRateKey>[0];
 
-  it('a valid UUID client id keys the browser, not the IP', () => {
+  it('valid ^[A-Za-z0-9_-]{8,64}$ client ids key the browser, not the IP', () => {
     expect(copilotRateKey(req({ 'x-client-id': '11111111-1111-4111-8111-111111111111' }))).toBe(
       'cid:11111111-1111-4111-8111-111111111111',
     );
+    expect(copilotRateKey(req({ 'x-client-id': 'pvu_seat-08_browser' }))).toBe('cid:pvu_seat-08_browser');
   });
 
-  it('garbage / absent client ids fall back to the per-IP bucket', () => {
-    expect(copilotRateKey(req({ 'x-client-id': 'not-a-uuid' }))).toBe('ip:203.0.113.9');
+  it('short, overlong, or invalid-character client ids fall back to the per-IP bucket', () => {
+    expect(copilotRateKey(req({ 'x-client-id': 'short77' }))).toBe('ip:203.0.113.9');
+    expect(copilotRateKey(req({ 'x-client-id': 'bad!chars#in$header' }))).toBe('ip:203.0.113.9');
+    expect(copilotRateKey(req({ 'x-client-id': 'x'.repeat(65) }))).toBe('ip:203.0.113.9');
     expect(copilotRateKey(req({}))).toBe('ip:203.0.113.9');
+  });
+
+  it('caps tracked X-Client-Id keys at 2,000 entries to prevent heap exhaustion', async () => {
+    const gate = await import('../server/embed-auth-gate');
+    gate.resetTrackedClientIdsForTests();
+    for (let i = 0; i < 2450; i++) {
+      copilotRateKey(req({ 'x-client-id': `seat_flood_${String(i).padStart(6, '0')}` }));
+    }
+    expect(gate.trackedClientIdCount()).toBe(2000);
   });
 
   it('a missing ip never produces an empty key', () => {

@@ -73,19 +73,39 @@ export function applyFrameAncestorsCsp(res: Response): void {
   res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://*.sharepoint.com");
 }
 
-const CLIENT_ID_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+const MAX_TRACKED_CLIENT_IDS = 2_000;
+const trackedClientIds = new Map<string, number>();
+
+export function resetTrackedClientIdsForTests(): void {
+  trackedClientIds.clear();
+}
+
+export function trackedClientIdCount(): number {
+  return trackedClientIds.size;
+}
 
 /**
- * Copilot bucket key: per-browser pseudonymous X-Client-Id (when a valid UUID), else per-IP
- * via ipKeyGenerator (IPv6-subnet-safe; also satisfies ERL's keyGenerator validation).
- * Classroom NAT pools the whole room behind one address — a per-IP copilot bucket gives 30
- * students one shared 20-60/min allowance; per-client-id isolates each browser. Client-id
- * rotation abuse stays capped by the general 300/min per-IP limiter mounted ahead of this
- * one (ak-fix 261111).
+ * Copilot bucket key: per-browser pseudonymous X-Client-Id (when matching
+ * ^[A-Za-z0-9_-]{8,64}$), else per-IP via ipKeyGenerator (IPv6-subnet-safe).
+ * Bounded to 2,000 tracked keys (LRU eviction) so header floods cannot leak
+ * Node heap, while CHE_COPILOT_IP_RATE_LIMIT_PER_MIN (600/min) mounted ahead
+ * of per-client copilot caps X-Client-Id rotation abuse across campus NAT.
  */
 export function copilotRateKey(req: Request): string {
   const cid = String(req.headers['x-client-id'] ?? '').trim();
-  if (CLIENT_ID_UUID_RE.test(cid)) return `cid:${cid}`;
+  if (CLIENT_ID_RE.test(cid)) {
+    if (trackedClientIds.has(cid)) {
+      trackedClientIds.delete(cid);
+    }
+    trackedClientIds.set(cid, Date.now());
+    while (trackedClientIds.size > MAX_TRACKED_CLIENT_IDS) {
+      const oldest = trackedClientIds.keys().next().value;
+      if (oldest === undefined) break;
+      trackedClientIds.delete(oldest);
+    }
+    return `cid:${cid}`;
+  }
   return `ip:${ipKeyGenerator(req.ip ?? 'unknown')}`;
 }
 
@@ -113,31 +133,38 @@ export function createEmbedAuthMiddleware() {
 export function createApiRateLimiters() {
   const general = rateLimit({
     windowMs: 60_000,
-    limit: Number(process.env.CHE_API_RATE_LIMIT_PER_MIN ?? 300),
+    limit: Number(process.env.CHE_API_RATE_LIMIT_PER_MIN ?? 2400),
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+  });
+  const copilotIp = rateLimit({
+    windowMs: 60_000,
+    limit: Number(process.env.CHE_COPILOT_IP_RATE_LIMIT_PER_MIN ?? 600),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
   });
   const copilot = rateLimit({
     windowMs: 60_000,
-    limit: Number(process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN ?? 20),
+    limit: Number(process.env.CHE_COPILOT_RATE_LIMIT_PER_MIN ?? 60),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     keyGenerator: (req, _res) => copilotRateKey(req),
   });
-  return { general, copilot };
+  return { general, copilotIp, copilot };
 }
 
 /**
  * Mount the entire gate — ONLY when CHE_EMBED_AUTH=1. Call once after express.json and before the
- * first /api route. Mount order: trust proxy → general limiter (/api) → copilot limiter
- * (/api/copilot) → auth middleware (/api, /health naturally exempt) → CSP all-routes → revocation sync.
+ * first /api route. Mount order: trust proxy → general limiter (/api) → copilot IP ceiling
+ * (/api/copilot) → per-client copilot limiter (/api/copilot) → auth middleware (/api) → CSP → revocation sync.
  */
 export function mountEmbedAuth(app: Express): void {
   if (!embedAuthEnabled()) return;
   validateSecretOrExit();
   app.set('trust proxy', 1);
-  const { general, copilot } = createApiRateLimiters();
+  const { general, copilotIp, copilot } = createApiRateLimiters();
   app.use('/api', general);
+  app.use('/api/copilot', copilotIp);
   app.use('/api/copilot', copilot);
   app.use('/api', createEmbedAuthMiddleware());
   app.use((_req: Request, res: Response, next: NextFunction): void => {

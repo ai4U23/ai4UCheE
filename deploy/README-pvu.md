@@ -42,7 +42,7 @@ Hidden origin: **chemeng-pvu.ai4u.now** (first-level → Universal SSL; planner-
    `CHE_EMBED_REVOCATION_TOKEN` ≡ live `STUDIO_MCP_BEARER_TOKEN` (routes.py:574 reads it —
    copy, never fresh-mint); `BRAND_DEFAULT_LOCALE=vi`; `BRAND_APP_NAME=PVU CHE Workbench`;
    `COPILOT_BRAND_NAME=Trợ lý Thông minh ChemEng – PVU`; `COPILOT_BRAND_SITE=chemeng-pvu.ai4u.now`;
-   `CHE_COPILOT_RATE_LIMIT_PER_MIN=60` (classroom-NAT counsel). Gateway vars intentionally
+   `CHE_API_RATE_LIMIT_PER_MIN=2400`; `CHE_COPILOT_IP_RATE_LIMIT_PER_MIN=600`; `CHE_COPILOT_RATE_LIMIT_PER_MIN=60` (80-seat classroom NAT bounds + `X-Client-Id` rotation cap). Gateway vars intentionally
    unset until the owner's 5-min pin (copilot degrades to Tier-1 meanwhile — smoke still 200).
 7. **Compose up (loopback tier first):** `cd /opt/chemeng-pvu/app/deploy && docker compose
    config` (render — the apostrophe/comma filename mounts) then `docker compose up -d --build`.
